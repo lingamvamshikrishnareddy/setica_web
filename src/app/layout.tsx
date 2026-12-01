@@ -39,9 +39,18 @@ export const metadata: Metadata = {
   publisher: SITE_CONFIG.legalName,
   category: "technology",
   icons: {
-    icon: "/brand/setica-icon.png",
-    shortcut: "/brand/setica-icon.png",
-    apple: "/brand/setica-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/brand/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/brand/icon-144.png", sizes: "144x144", type: "image/png" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   verification: googleVerification ? { google: googleVerification } : undefined,
   openGraph: {
@@ -86,7 +95,13 @@ const STRUCTURED_DATA = [
     name: SITE_CONFIG.name,
     alternateName: [SITE_CONFIG.legalName, "Setica AI"],
     url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/brand/setica-icon.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_CONFIG.url}/brand/icon-512.png`,
+      width: 512,
+      height: 512,
+      caption: `${SITE_CONFIG.name} Logo`,
+    },
     image: `${SITE_CONFIG.url}/brand/setica-x-cover.png`,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,

@@ -12,8 +12,13 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#05070B",
     icons: [
       {
-        src: "/brand/setica-icon.png",
-        sizes: "1254x1254",
+        src: "/brand/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: "/brand/icon-512.png",
+        sizes: "512x512",
         type: "image/png",
       },
     ],
