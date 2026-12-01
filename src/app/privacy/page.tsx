@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
-  description: `Privacy Policy for ${SITE_CONFIG.name} (${SITE_CONFIG.url}).`,
-};
+  description: `Privacy Policy for ${SITE_CONFIG.legalName} (${SITE_CONFIG.url}).`,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

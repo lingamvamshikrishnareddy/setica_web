@@ -3,12 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, ArrowRight } from "lucide-react";
 import { SITE_CONFIG, STACK_LAYERS } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Company",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Company & Vision",
   description:
-    "About Setica — building frontier AI models across text, image, video, voice, vision, and custom silicon.",
-};
+    "About Setica (Setica Technologies) — building frontier AI models across text, image, video, voice, vision, and custom silicon.",
+  path: "/company",
+  keywords: ["Setica Technologies", "about Setica"],
+});
 
 export default function CompanyPage() {
   return (

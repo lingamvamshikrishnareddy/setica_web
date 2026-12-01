@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Cpu, HardDrive, Network, Server, ShieldCheck } from "lucide-react";
 import { SILICON_STACK } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Compute & Silicon",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Compute & Custom AI Silicon",
   description:
-    "Setica common-platform chip family: GPU-class AI Accelerator, CXL Memory Controller, Edge/Vision SoC, and Interconnect IP.",
-};
+    "Setica common-platform chip family: GPU-class AI Accelerator, CXL Memory Controller, Edge/Vision SoC, and fault-tolerant chiplet Interconnect IP.",
+  path: "/compute",
+  keywords: ["Setica silicon", "AI accelerator", "RISC-V edge SoC", "CXL memory controller"],
+});
 
 const ICONS = [Cpu, HardDrive, ShieldCheck, Network, Server];
 

@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { AI_MODELS } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Models",
+export const metadata: Metadata = buildPageMetadata({
+  title: "AI Models (Text, Image, Video, Voice, Vision)",
   description:
-    "Setica foundation models across Text, Image, Video, Voice, and Vision.",
-};
+    "Explore Setica's foundation models: Setica Nexus 2 for text & reasoning, Setica Imagen for 4K images, Setica Motion for video, and Setica Omni for voice & vision.",
+  path: "/models",
+  keywords: ["Setica models", "AI text model", "AI video model", "AI voice model"],
+});
 
 export default function ModelsPage() {
   return (

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Shield, TerminalSquare, Workflow, Zap } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 import { ApiCodeSnippet } from "@/components/ApiCodeSnippet";
 
-export const metadata: Metadata = {
-  title: "Developer Platform",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Developer Platform & Unified API",
   description:
-    "Unified REST endpoint and SDK for Setica Text, Image, Video, Voice, and Vision models.",
-};
+    "Integrate Setica's Text, Image, Video, Voice, and Vision models with one REST endpoint and SDK at api.setica.in.",
+  path: "/platform",
+  keywords: ["Setica API", "Setica SDK", "multimodal API", "AI developer platform"],
+});
 
 const CAPABILITIES = [
   {

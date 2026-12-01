@@ -8,12 +8,26 @@
 export const SITE_CONFIG = {
   name: "Setica",
   legalName: "Setica Technologies",
-  url: "https://setica.in",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.setica.in").replace(/\/$/, ""),
   email: "hello@setica.in",
   tagline:
     "Frontier multimodal intelligence across text, image, video, voice, and vision—backed by custom AI silicon.",
   description:
     "Setica builds frontier AI models across text, image, video, voice, and vision, unified developer APIs, and purpose-built AI accelerators.",
+  keywords: [
+    "Setica",
+    "Setica AI",
+    "Setica Technologies",
+    "Setica Nexus 2",
+    "Setica Imagen",
+    "Setica Motion",
+    "Setica Voice",
+    "Setica Vision",
+    "Setica API",
+    "multimodal AI",
+    "custom AI chips",
+  ],
+  sameAs: ["https://github.com/lingamvamshikrishnareddy/setica_web"],
 } as const;
 
 export interface NavItem {

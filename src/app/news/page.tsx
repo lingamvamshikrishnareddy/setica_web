@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { NEWS_POSTS } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Newsroom",
-  description: "Announcements, releases, and milestones from Setica.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Newsroom & Releases",
+  description: "Latest announcements, model releases, and silicon milestones from Setica.",
+  path: "/news",
+  keywords: ["Setica news", "Setica releases"],
+});
 
 export default function NewsPage() {
   return (

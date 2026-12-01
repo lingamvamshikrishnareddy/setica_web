@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Cpu, ShieldCheck, Sparkles, Zap } from "lucide-react";
@@ -7,8 +8,17 @@ import {
   NEWS_POSTS,
   SILICON_STACK,
 } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 import { StackShowcase } from "@/components/StackShowcase";
 import { ApiCodeSnippet } from "@/components/ApiCodeSnippet";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Setica — Official AI Models, Developer API & Custom Silicon",
+  description:
+    "Official site for Setica (setica.in). Explore Setica frontier AI models for text, image, video, voice, and vision, unified developer APIs, and custom AI chips.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (

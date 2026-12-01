@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
-  description: `Terms of Service for ${SITE_CONFIG.name} (${SITE_CONFIG.url}).`,
-};
+  description: `Terms of Service for ${SITE_CONFIG.legalName} (${SITE_CONFIG.url}).`,
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

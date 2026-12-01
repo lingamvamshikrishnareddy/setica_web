@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/catalog";
@@ -17,47 +17,105 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#05070B",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  applicationName: SITE_CONFIG.name,
   title: {
-    default: `${SITE_CONFIG.name} — Frontier AI Models, Custom Silicon & Apps`,
+    default: `${SITE_CONFIG.name} — Frontier AI Models, API & Custom Silicon`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [...SITE_CONFIG.keywords],
+  authors: [{ name: SITE_CONFIG.legalName, url: SITE_CONFIG.url }],
+  creator: SITE_CONFIG.legalName,
+  publisher: SITE_CONFIG.legalName,
+  category: "technology",
   icons: {
     icon: "/brand/setica-icon.png",
     shortcut: "/brand/setica-icon.png",
     apple: "/brand/setica-icon.png",
   },
-  alternates: {
-    canonical: SITE_CONFIG.url,
-  },
+  verification: googleVerification ? { google: googleVerification } : undefined,
   openGraph: {
     type: "website",
+    locale: "en_US",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: `${SITE_CONFIG.name} — Frontier AI Models, Silicon & Intelligent Software`,
+    title: `${SITE_CONFIG.name} — Frontier AI Models, API & Custom Silicon`,
     description: SITE_CONFIG.description,
     images: [
       {
         url: "/brand/setica-x-cover.png",
         width: 1500,
         height: 500,
-        alt: "Setica — Build, Innovate, Scale",
+        alt: `${SITE_CONFIG.name} — Build, Innovate, Scale`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} — Frontier AI Models, Custom Silicon & Apps`,
+    title: `${SITE_CONFIG.name} — Frontier AI Models, API & Custom Silicon`,
     description: SITE_CONFIG.description,
     images: ["/brand/setica-x-cover.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
+
+const STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.name,
+    alternateName: [SITE_CONFIG.legalName, "Setica AI"],
+    url: SITE_CONFIG.url,
+    logo: `${SITE_CONFIG.url}/brand/setica-icon.png`,
+    image: `${SITE_CONFIG.url}/brand/setica-x-cover.png`,
+    description: SITE_CONFIG.description,
+    email: SITE_CONFIG.email,
+    sameAs: [...SITE_CONFIG.sameAs],
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Foundation Models",
+      "Text Generation",
+      "Image Generation",
+      "Video Synthesis",
+      "Voice AI",
+      "Computer Vision",
+      "Custom AI Silicon",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    alternateName: "Setica AI",
+    url: SITE_CONFIG.url,
+    description: SITE_CONFIG.description,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.legalName,
+      url: SITE_CONFIG.url,
+    },
+  },
+];
 
 export default function RootLayout({
   children,
@@ -70,6 +128,12 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="min-h-screen bg-obsidian-950 font-sans text-slate-100 antialiased flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c"),
+          }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
