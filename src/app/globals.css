@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #05070b;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #ffffff;
+  }
+}
+
+.gemini-text-gradient {
+  background: linear-gradient(120deg, #f8fafc 10%, #7dd3fc 50%, #a78bfa 92%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.compute-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 24, 39, 0.72) 0%,
+    rgba(9, 13, 22, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.compute-surface-hover {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compute-surface-hover:hover {
+  border-color: rgba(125, 211, 252, 0.32);
+  box-shadow: 0 12px 40px -16px rgba(56, 189, 248, 0.22);
+}
+
+.hairline-divider {
+  border-color: rgba(255, 255, 255, 0.08);
+}
