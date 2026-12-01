@@ -11,13 +11,14 @@ const client = new Setica({
   baseUrl: "https://api.setica.in/v1",
 });
 
-const response = await client.responses.create({
+// Text, Image, Video, Voice & Vision through one client
+const res = await client.responses.create({
   model: "setica-nexus-2",
-  reasoning: { effort: "high" },
-  input: "Analyze thermal dissipation across a 64-node SC-1000 liquid-cooled pod.",
+  modalities: ["text", "vision"],
+  input: "Summarize system telemetry and generate an architectural diagram.",
 });
 
-console.log(response.output_text);`,
+console.log(res.output_text);`,
   Python: `import os
 from setica import Setica
 
@@ -26,20 +27,20 @@ client = Setica(
     base_url="https://api.setica.in/v1",
 )
 
-response = client.responses.create(
+res = client.responses.create(
     model="setica-nexus-2",
-    reasoning={"effort": "high"},
-    input="Analyze thermal dissipation across a 64-node SC-1000 liquid-cooled pod.",
+    modalities=["text", "vision"],
+    input="Summarize system telemetry and generate an architectural diagram.",
 )
 
-print(response.output_text)`,
+print(res.output_text)`,
   cURL: `curl https://api.setica.in/v1/responses \\
   -H "Authorization: Bearer $SETICA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "setica-nexus-2",
-    "reasoning": { "effort": "high" },
-    "input": "Analyze thermal dissipation across a 64-node SC-1000 liquid-cooled pod."
+    "modalities": ["text", "vision"],
+    "input": "Summarize system telemetry and generate an architectural diagram."
   }'`,
 };
 
@@ -58,10 +59,10 @@ export function ApiCodeSnippet() {
   };
 
   return (
-    <div className="compute-surface rounded-2xl overflow-hidden shadow-2xl">
-      <div className="flex items-center justify-between border-b hairline-divider px-4 py-3 bg-obsidian-900/80">
+    <div className="compute-surface rounded-2xl overflow-hidden">
+      <div className="flex items-center justify-between border-b hairline-divider px-4 py-3 bg-white/[0.02]">
         <div className="flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-sky-400" />
+          <Terminal className="h-4 w-4 text-emerald-400" />
           <div className="flex items-center gap-1">
             {(["TypeScript", "Python", "cURL"] as const).map((lang) => (
               <button

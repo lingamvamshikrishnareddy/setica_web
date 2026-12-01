@@ -22,7 +22,7 @@ const config: Config = {
       },
       backgroundImage: {
         "gemini-glow":
-          "radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.14) 45%, transparent 75%)",
+          "radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.1) 45%, transparent 75%)",
         "compute-grid":
           "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
       },

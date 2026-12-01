@@ -6,60 +6,62 @@ import { SITE_CONFIG, STACK_LAYERS } from "@/data/catalog";
 export const metadata: Metadata = {
   title: "Company",
   description:
-    "About Setica — building full-stack AI from custom silicon and GPU superclusters to frontier models and apps.",
+    "About Setica — building frontier AI models across text, image, video, voice, vision, and custom silicon.",
 };
 
 export default function CompanyPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+        <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
           Company
         </p>
         <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-white">
-          Vertical integration for the intelligence era
+          Full-stack intelligence from silicon to software
         </h1>
-        <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-          Setica is an AI research, compute, and product company building every
-          layer required for reliable, fast, and accessible artificial
-          intelligence—from custom SC-1000 silicon and GPU clusters to frontier
-          models, enterprise SaaS, and consumer applications.
+        <p className="mt-4 text-base text-slate-400 leading-relaxed">
+          Setica builds frontier multimodal AI across text, image, video, voice,
+          and vision—paired with a unified developer API and modular AI chips.
         </p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
         {STACK_LAYERS.map((layer) => (
-          <div key={layer.step} className="compute-surface rounded-2xl p-6">
-            <span className="font-mono text-xs text-sky-400">
+          <Link
+            key={layer.step}
+            href={layer.href}
+            className="compute-surface compute-surface-hover rounded-2xl p-6"
+          >
+            <span className="font-mono text-xs text-emerald-400">
               PILLAR {layer.step}
             </span>
-            <h2 className="mt-2 text-xl font-semibold text-white">
+            <h2 className="mt-2 text-lg font-semibold text-white">
               {layer.title}
             </h2>
-            <p className="mt-1 text-xs font-mono text-slate-400">
+            <p className="mt-1 text-xs font-mono text-slate-500">
               {layer.subtitle}
             </p>
-            <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+            <p className="mt-2.5 text-sm text-slate-400 leading-relaxed">
               {layer.detail}
             </p>
-          </div>
+          </Link>
         ))}
       </div>
 
-      <div className="mt-16 compute-surface rounded-3xl p-8 sm:p-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-8 space-y-3">
-          <h2 className="text-2xl font-semibold text-white">
+      <div className="mt-12 compute-surface rounded-2xl p-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-8 space-y-2">
+          <h2 className="text-xl font-semibold text-white">
             Partner with {SITE_CONFIG.name}
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            For enterprise SaaS deployments, dedicated SC-1000 or GPU cluster
-            reservations, or research collaborations, reach our team directly.
+          <p className="text-sm text-slate-400 leading-relaxed">
+            For API access, enterprise pilots, or silicon collaborations, reach
+            our team directly.
           </p>
         </div>
         <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-obsidian-950 hover:bg-sky-100 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-obsidian-950 hover:bg-emerald-100 transition-colors"
           >
             <Mail className="h-4 w-4" />
             {SITE_CONFIG.email}

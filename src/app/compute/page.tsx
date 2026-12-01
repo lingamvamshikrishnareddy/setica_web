@@ -1,93 +1,91 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Cpu, Network, Server } from "lucide-react";
+import { ArrowRight, Cpu, HardDrive, Network, Server, ShieldCheck } from "lucide-react";
 import { SILICON_STACK } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "Compute & Silicon",
   description:
-    "Setica custom AI chips (SC-1000), Pod X64 GPU superclusters, and global Inference Fabric.",
+    "Setica common-platform chip family: GPU-class AI Accelerator, CXL Memory Controller, Edge/Vision SoC, and Interconnect IP.",
 };
 
-const ICONS = [Cpu, Server, Network];
+const ICONS = [Cpu, HardDrive, ShieldCheck, Network, Server];
 
 export default function ComputePage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-indigo-400">
-          Chips, GPUs &amp; Superclusters
+        <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+          Silicon &amp; Compute
         </p>
         <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-white">
-          Full-stack compute designed for frontier intelligence
+          One common chip platform, purpose-built for AI
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
-          Scaling intelligence requires rethinking the entire physical stack—from
-          3nm systolic silicon and HBM3e packaging to optical rack interconnects
-          and disaggregated inference scheduling.
+        <p className="mt-4 text-base text-slate-400 leading-relaxed">
+          Shared compute tiles, memory controllers, and verification across our
+          GPU-class AI accelerator, CXL memory expander, edge vision SoC, and
+          fault-tolerant chiplet interconnect IP.
         </p>
       </div>
 
-      <div className="mt-14 space-y-8">
+      <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {SILICON_STACK.map((hw, index) => {
           const Icon = ICONS[index % ICONS.length];
           return (
             <section
               key={hw.id}
               id={hw.id}
-              className="compute-surface rounded-3xl p-6 sm:p-10 scroll-mt-24"
+              className="compute-surface rounded-2xl p-6 sm:p-7 flex flex-col justify-between scroll-mt-24"
             >
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3 py-1 font-mono text-xs text-indigo-300">
-                    <Icon className="h-3.5 w-3.5" />
-                    {hw.category}
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                    {hw.name}
-                  </h2>
-                  <p className="text-base font-medium text-sky-200">
-                    {hw.tagline}
-                  </p>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    {hw.description}
-                  </p>
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-[11px] text-sky-300">
+                  <Icon className="h-3.5 w-3.5" />
+                  {hw.category}
                 </div>
-
-                <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-                  {hw.specs.map((spec) => (
-                    <div
-                      key={spec.label}
-                      className="rounded-2xl border hairline-divider bg-obsidian-950/85 p-4"
-                    >
-                      <div className="text-xs text-slate-400">{spec.label}</div>
-                      <div className="mt-1.5 font-mono text-base font-semibold text-white">
-                        {spec.value}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <h2 className="mt-3 text-xl font-semibold text-white">
+                  {hw.name}
+                </h2>
+                <p className="mt-1 text-sm font-medium text-slate-200">
+                  {hw.tagline}
+                </p>
+                <p className="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                  {hw.description}
+                </p>
               </div>
+
+              <dl className="mt-6 grid grid-cols-2 gap-3 border-t hairline-divider pt-4">
+                {hw.specs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="rounded-xl border hairline-divider bg-black/30 p-3"
+                  >
+                    <dt className="text-[11px] text-slate-500">{spec.label}</dt>
+                    <dd className="mt-0.5 font-mono text-xs font-semibold text-white">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           );
         })}
       </div>
 
-      <div className="mt-16 compute-surface rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="mt-12 compute-surface rounded-2xl p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
-          <h3 className="text-xl font-semibold text-white">
-            Need dedicated SC-1000 or GPU pod capacity?
+          <h3 className="text-lg font-semibold text-white">
+            Interested in FPGA prototypes or dedicated inference capacity?
           </h3>
-          <p className="mt-1.5 text-sm text-slate-300">
-            Reserve isolated training clusters or guaranteed tokens-per-second
-            enterprise endpoints.
+          <p className="mt-1 text-sm text-slate-400">
+            Connect with our silicon and infrastructure team for pilots and IP
+            licensing.
           </p>
         </div>
         <Link
           href="/company"
-          className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-obsidian-950 hover:bg-sky-100 transition-colors shrink-0"
+          className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-obsidian-950 hover:bg-emerald-100 transition-colors shrink-0"
         >
-          Contact Infrastructure Team
+          Contact Team
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

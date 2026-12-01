@@ -1,8 +1,8 @@
 /**
- * Centralized Setica Catalog & Brand Configuration
- * ------------------------------------------------
- * Rename any flagship model, chip/GPU, SaaS app, consumer app, or domain
- * setting here and the updates propagate across every page.
+ * Centralized Setica Catalog & Brand Configuration (AI-First Launch Core)
+ * -----------------------------------------------------------------------
+ * Controls site metadata, navigation, the 5 core AI modalities (Text, Image,
+ * Video, Voice, Vision), silicon architecture, and AI-first launch products.
  */
 
 export const SITE_CONFIG = {
@@ -10,14 +10,10 @@ export const SITE_CONFIG = {
   legalName: "Setica Technologies",
   url: "https://setica.in",
   email: "hello@setica.in",
-  tagline: "Full-stack frontier intelligence — from custom silicon to consumer & enterprise AI.",
+  tagline:
+    "Frontier multimodal intelligence across text, image, video, voice, and vision—backed by custom AI silicon.",
   description:
-    "Setica builds frontier AI models, custom AI chips and GPU superclusters, developer APIs, enterprise SaaS software, and consumer AI applications.",
-  announcement: {
-    badge: "NEW",
-    text: "Introducing Setica Nexus 2 & SC-1000 Silicon — 3.4x faster reasoning at half the compute cost.",
-    href: "/models",
-  },
+    "Setica builds frontier AI models across text, image, video, voice, and vision, unified developer APIs, and purpose-built AI accelerators.",
 } as const;
 
 export interface NavItem {
@@ -30,32 +26,97 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Models",
     href: "/models",
-    description: "Frontier reasoning, coding, and multimodal foundation models.",
-  },
-  {
-    label: "Compute",
-    href: "/compute",
-    description: "Custom AI chips, GPU clusters, and exascale serving fabric.",
+    description: "Text, image, video, voice, and vision foundation models.",
   },
   {
     label: "Platform",
     href: "/platform",
-    description: "Unified inference API, agent SDK, fine-tuning, and evals.",
+    description: "Unified inference API, multimodal SDK, and fine-tuning.",
   },
   {
     label: "Products",
     href: "/products",
-    description: "Enterprise SaaS suites and consumer AI applications.",
+    description: "AI products and applications powered by Setica intelligence.",
+  },
+  {
+    label: "Compute",
+    href: "/compute",
+    description: "Custom AI chips, CXL memory controllers, and edge SoCs.",
   },
   {
     label: "Research",
     href: "/research",
-    description: "Technical reports, benchmarks, and safety alignment.",
+    description: "Technical reports, multimodal benchmarks, and alignment.",
   },
   {
     label: "Company",
     href: "/company",
-    description: "Mission, full-stack roadmap, newsroom, and careers.",
+    description: "Mission, roadmap, newsroom, and enterprise partnerships.",
+  },
+];
+
+export type ModalityKind = "Text" | "Image" | "Video" | "Voice" | "Vision";
+
+export interface AIModality {
+  id: string;
+  kind: ModalityKind;
+  modelName: string;
+  headline: string;
+  description: string;
+  metric: string;
+  accent: string;
+}
+
+export const AI_MODALITIES: AIModality[] = [
+  {
+    id: "text",
+    kind: "Text",
+    modelName: "Setica Nexus 2",
+    headline: "Long-horizon reasoning & code",
+    description:
+      "2M-context foundation reasoning, autonomous repository engineering, and verifiable tool calling.",
+    metric: "2M context",
+    accent: "text-emerald-400",
+  },
+  {
+    id: "image",
+    kind: "Image",
+    modelName: "Setica Imagen",
+    headline: "Photorealistic synthesis & editing",
+    description:
+      "High-fidelity image generation, crisp typography rendering, and deterministic product restyling.",
+    metric: "4K native",
+    accent: "text-sky-400",
+  },
+  {
+    id: "video",
+    kind: "Video",
+    modelName: "Setica Motion",
+    headline: "Temporally coherent video",
+    description:
+      "Consistent physics, camera control, and multi-shot narrative synthesis directly from prompts or frames.",
+    metric: "1080p · 60fps",
+    accent: "text-cyan-400",
+  },
+  {
+    id: "voice",
+    kind: "Voice",
+    modelName: "Setica Voice",
+    headline: "Duplex speech-to-speech",
+    description:
+      "Natural prosody, instant interruption handling, and multilingual real-time voice agents.",
+    metric: "< 210ms turn",
+    accent: "text-amber-400",
+  },
+  {
+    id: "vision",
+    kind: "Vision",
+    modelName: "Setica Omni Vision",
+    headline: "Live video & spatial perception",
+    description:
+      "Real-time screen, document, and camera stream comprehension for autonomous UI and edge agents.",
+    metric: "60fps stream",
+    accent: "text-indigo-400",
   },
 ];
 
@@ -77,87 +138,87 @@ export const AI_MODELS: AIModel[] = [
   {
     id: "nexus-2",
     name: "Setica Nexus 2",
-    badge: "Flagship",
-    tagline: "Frontier multimodal reasoning & long-horizon agency",
+    badge: "Text & Reasoning",
+    tagline: "Frontier multimodal reasoning, coding & long-horizon agency",
     summary:
-      "Our most capable foundation model engineered for complex scientific reasoning, multi-step planning, and enterprise-grade reliability across text, code, vision, and audio.",
+      "Our flagship foundation model built for complex multi-step reasoning, scientific synthesis, and reliable enterprise tool execution.",
     contextWindow: "2M tokens",
     latency: "First token < 380ms",
-    modalities: ["Text", "Vision", "Audio", "Code"],
-    accent: "from-sky-400 via-indigo-400 to-violet-400",
+    modalities: ["Text", "Code", "Vision", "Tool Use"],
+    accent: "from-emerald-400 to-sky-400",
     highlights: [
       "Adaptive test-time compute for verifiable deep reasoning",
-      "Native 2M-token cross-modal memory with near-zero needle decay",
-      "Built-in tool calling and structured JSON reliability",
+      "Native 2M-token cross-modal memory with structured JSON outputs",
+      "Built-in autonomous coding and repository-scale planning",
     ],
     benchmarks: [
-      { label: "Frontier Reasoning (GPQA Diamond)", score: "84.6%" },
-      { label: "Agentic Coding (SWE-bench Verified)", score: "72.4%" },
-      { label: "Multimodal Understanding (MMMU)", score: "81.9%" },
+      { label: "Frontier Reasoning (GPQA)", score: "84.6%" },
+      { label: "Agentic Coding (SWE-bench)", score: "72.4%" },
+      { label: "Multimodal QA (MMMU)", score: "81.9%" },
     ],
   },
   {
-    id: "nexus-2-flash",
-    name: "Setica Nexus 2 Flash",
-    badge: "High Throughput",
-    tagline: "Sub-100ms intelligence built for real-time scale",
+    id: "setica-imagen",
+    name: "Setica Imagen",
+    badge: "Image",
+    tagline: "Studio-grade image generation, layout & precision inpainting",
     summary:
-      "Distilled on Setica SC-1000 silicon for ultra-low-latency streaming, high-volume SaaS workflows, and real-time voice and consumer experiences.",
-    contextWindow: "1M tokens",
-    latency: "First token < 95ms",
-    modalities: ["Text", "Vision", "Streaming Audio"],
-    accent: "from-cyan-400 to-blue-500",
+      "Purpose-trained visual diffusion-transformer delivering accurate typography, consistent brand subjects, and rapid iterative editing.",
+    contextWindow: "4K resolution",
+    latency: "Render < 1.8s",
+    modalities: ["Text-to-Image", "Inpainting", "Style Lock"],
+    accent: "from-sky-400 to-cyan-300",
     highlights: [
-      "Over 420 tokens/sec sustained output per stream",
-      "70% lower inference cost for production SaaS workloads",
-      "Drop-in API compatibility with Nexus 2",
+      "Photorealistic lighting, product staging, and exact text rendering",
+      "Multi-reference character and brand asset consistency",
+      "Mask-free conversational region editing via API",
     ],
     benchmarks: [
-      { label: "Throughput (SC-1000 Fabric)", score: "420 tok/s" },
-      { label: "Instruction Following (IFEval)", score: "93.1%" },
-      { label: "Multilingual MMLU", score: "86.4%" },
+      { label: "Prompt Alignment", score: "94.2%" },
+      { label: "Typography Accuracy", score: "96.1%" },
+      { label: "Generation Speed", score: "1.8s / frame" },
     ],
   },
   {
-    id: "setica-code-1",
-    name: "Setica Code 1",
-    badge: "Developer",
-    tagline: "Autonomous repository-scale software engineering",
+    id: "setica-motion",
+    name: "Setica Motion",
+    badge: "Video",
+    tagline: "Spatiotemporal video generation with camera & motion control",
     summary:
-      "Purpose-trained on full software lifecycles—architectural planning, multi-file refactoring, test generation, vulnerability auditing, and CI debugging.",
-    contextWindow: "512K tokens",
-    latency: "First token < 180ms",
-    modalities: ["Code", "Terminal", "Diffs"],
-    accent: "from-emerald-400 to-cyan-400",
+      "Generates coherent, high-frame-rate video clips from text, reference frames, or storyboards for creative teams and automated pipelines.",
+    contextWindow: "Up to 60s clips",
+    latency: "1080p · 60fps",
+    modalities: ["Text-to-Video", "Image-to-Video", "Camera Path"],
+    accent: "from-cyan-400 to-indigo-400",
     highlights: [
-      "Understands entire monorepos and cross-service dependency graphs",
-      "Sandboxed execution verification before proposing patches",
-      "Native support for 40+ programming languages and IaC",
+      "Consistent subject identity and lighting across scene cuts",
+      "Explicit camera pan, zoom, and motion trajectory controls",
+      "Native audio-visual synchronization hooks with Setica Voice",
     ],
     benchmarks: [
-      { label: "HumanEval+", score: "95.2%" },
-      { label: "Repo Refactoring Accuracy", score: "89.7%" },
-      { label: "Security Patch Precision", score: "91.4%" },
+      { label: "Temporal Consistency", score: "91.8%" },
+      { label: "Output Fidelity", score: "1080p / 60fps" },
+      { label: "Shot Transitions", score: "Multi-cut" },
     ],
   },
   {
-    id: "setica-vision-audio",
-    name: "Setica Omni Perception",
-    badge: "Multimodal",
-    tagline: "Real-time video, spatial, and ultra-natural voice synthesis",
+    id: "setica-omni",
+    name: "Setica Omni (Voice & Vision)",
+    badge: "Voice & Vision",
+    tagline: "Sub-210ms duplex voice & real-time 60fps stream perception",
     summary:
-      "Unified sensory foundation model powering live video understanding, screen-aware agents, and expressive low-latency speech-to-speech interaction.",
+      "Unified sensory transformer for natural speech-to-speech conversations, live camera understanding, OCR, and screen-aware automation.",
     contextWindow: "256K tokens",
     latency: "Audio turn < 210ms",
-    modalities: ["Video", "Audio", "Spatial", "Image"],
-    accent: "from-violet-400 to-fuchsia-400",
+    modalities: ["Voice", "Vision", "Live Video", "OCR"],
+    accent: "from-amber-400 to-emerald-400",
     highlights: [
-      "60fps frame stream comprehension with temporal grounding",
-      "Duplex conversational speech with natural prosody",
-      "Photorealistic diagram, UI, and asset generation",
+      "Full-duplex conversational audio with natural emotion and interruption",
+      "60fps frame stream comprehension with spatial grounding",
+      "High-accuracy document, UI, and real-world scene parsing",
     ],
     benchmarks: [
-      { label: "Live Audio Latency", score: "210ms" },
+      { label: "Duplex Voice Latency", score: "210ms" },
       { label: "Video Temporal QA", score: "83.8%" },
       { label: "Document OCR Precision", score: "98.4%" },
     ],
@@ -167,7 +228,12 @@ export const AI_MODELS: AIModel[] = [
 export interface SiliconHardware {
   id: string;
   name: string;
-  category: "Custom AI Chip" | "GPU Cluster" | "Serving Fabric";
+  category:
+    | "Flagship Accelerator"
+    | "Memory & CXL"
+    | "Edge & Vision SoC"
+    | "Interconnect IP"
+    | "Serving Fabric";
   tagline: string;
   specs: { label: string; value: string }[];
   description: string;
@@ -175,150 +241,194 @@ export interface SiliconHardware {
 
 export const SILICON_STACK: SiliconHardware[] = [
   {
-    id: "sc-1000",
-    name: "Setica SC-1000 Accelerator",
-    category: "Custom AI Chip",
-    tagline: "Purpose-built 3nm tensor silicon engineered for transformer & state-space workloads",
+    id: "gpu-accelerator",
+    name: "Setica GPU-Class AI Accelerator",
+    category: "Flagship Accelerator",
+    tagline: "Programmable multi-tile tensor & vector silicon for training and inference",
     description:
-      "Co-designed with our model architecture team, SC-1000 eliminates memory-wall bottlenecks with stacked HBM3e and native FP8/FP4 systolic pipelines.",
+      "Built on a shared modular tile architecture with BF16/FP32 training, INT8/INT4 inference, and a unified software stack for on-premises enterprise AI and edge servers.",
     specs: [
-      { label: "Dense FP8 Compute", value: "4.8 PFLOPS" },
-      { label: "Memory Capacity", value: "288 GB HBM3e" },
-      { label: "Memory Bandwidth", value: "9.6 TB/s" },
-      { label: "Interconnect", value: "1.8 TB/s Optical Link" },
+      { label: "Compute Core", value: "Systolic + Vector Tiles" },
+      { label: "Precision", value: "BF16 / FP32 / INT8" },
+      { label: "Target Workloads", value: "Training & Inference" },
+      { label: "Architecture", value: "Open Modular Mesh" },
     ],
   },
   {
-    id: "gpu-pod",
-    name: "Setica Pod X64 Cluster",
-    category: "GPU Cluster",
-    tagline: "Liquid-cooled exascale GPU & XPU racks for frontier pre-training",
+    id: "cxl-memory",
+    name: "Memory Controller & CXL Expander",
+    category: "Memory & CXL",
+    tagline: "High-capacity pooled DRAM & CXL memory controller with ECC",
     description:
-      "Modular data-center superpods combining high-density GPU compute nodes, non-blocking optical fabric, and closed-loop direct-to-chip liquid cooling.",
+      "Breaks the memory wall for larger model serving—connecting accelerators to pooled DRAM over CXL with hardware ECC and compression so large models run on fewer chips.",
     specs: [
-      { label: "Cluster Scale", value: "65,536 Accelerators" },
-      { label: "Bisection Bandwidth", value: "51.2 Tbps / Rack" },
-      { label: "PUE Efficiency", value: "1.08 Liquid-Cooled" },
-      { label: "Fabric Topology", value: "3D Torus + RoCEv2" },
+      { label: "Interface", value: "DDR4/5 + CXL.mem" },
+      { label: "Reliability", value: "Inline ECC + Scrub" },
+      { label: "Pooling", value: "Multi-Host Shared" },
+      { label: "Role", value: "LLM Capacity Scaling" },
+    ],
+  },
+  {
+    id: "edge-vision-soc",
+    name: "Edge / Vision SoC & MCU",
+    category: "Edge & Vision SoC",
+    tagline: "Low-power RISC-V + NPU die for cameras, drones, robotics & IoT",
+    description:
+      "Combines a 64-bit RISC-V CPU, tensor inference tile, ISP camera pipeline, and real-time MCU control so vision and voice models run locally with zero cloud round-trip.",
+    specs: [
+      { label: "Host Core", value: "64-bit RISC-V" },
+      { label: "Vision Pipeline", value: "ISP + Detection NPU" },
+      { label: "MCU Variant", value: "CAN-FD / Motor Ctrl" },
+      { label: "Deployment", value: "On-Device Privacy" },
+    ],
+  },
+  {
+    id: "interconnect-ip",
+    name: "Interconnect & Fault-Tolerance IP",
+    category: "Interconnect IP",
+    tagline: "Deterministic on-chip mesh & die-to-die chiplet fabric",
+    description:
+      "Fault-aware routing across tiles and chiplets with explicit retry and remapping—engineered for multi-die AI accelerators, aerospace, and long-life infrastructure.",
+    specs: [
+      { label: "Scope", value: "NoC + Die-to-Die" },
+      { label: "Resilience", value: "Fault Remap + CRC" },
+      { label: "Reliability", value: "Zero Silent Errors" },
+      { label: "Integration", value: "Licensable IP" },
     ],
   },
   {
     id: "inference-fabric",
     name: "Setica Inference Fabric",
     category: "Serving Fabric",
-    tagline: "Speculative decoding & disaggregated KV-cache serving at global edge",
+    tagline: "Speculative decoding & disaggregated KV-cache serving",
     description:
-      "Software-defined compute scheduler splitting prefill and decode pools across heterogeneous GPU and SC-1000 nodes for deterministic p99 latency.",
+      "Software-defined compute scheduler splitting prefill and decode pools across heterogeneous GPU and accelerator nodes for predictable streaming latency.",
     specs: [
-      { label: "Global Regions", value: "18 Edge PoPs" },
-      { label: "KV-Cache Hit Rate", value: "94.5%" },
-      { label: "SLA Uptime", value: "99.99%" },
-      { label: "Zero-Data Retention", value: "SOC2 / ISO27001" },
+      { label: "Decoding", value: "Speculative + Stream" },
+      { label: "Cache", value: "Disaggregated KV" },
+      { label: "Security", value: "Zero-Data Retention" },
+      { label: "API Target", value: "api.setica.in/v1" },
     ],
   },
 ];
 
+export type ProductCategory =
+  | "AI & Tech"
+  | "Business"
+  | "Finance"
+  | "Healthcare"
+  | "Industry"
+  | "Consumer"
+  | "Hardware";
+
+export type ProductStatus = "Live" | "Demo Ready" | "Early Access" | "In Dev";
+
 export interface ProductItem {
   id: string;
   name: string;
-  kind: "SaaS App" | "Consumer App" | "Developer Product";
-  status: "Available" | "Public Beta" | "Early Access";
-  tagline: string;
+  category: ProductCategory;
+  sublabel: string;
+  status: ProductStatus;
   description: string;
-  features: string[];
-  ctaLabel: string;
+  href: string;
+  external?: boolean;
+  ctaLabel?: string;
 }
 
+/**
+ * AI-First Launch Catalog (committed on `main`)
+ * Focuses exclusively on Setica's core AI modalities, developer platform,
+ * AI agents, and AI silicon while capturing initial market traction.
+ */
 export const PRODUCTS: ProductItem[] = [
   {
-    id: "setica-workspace",
-    name: "Setica Workspace",
-    kind: "SaaS App",
-    status: "Available",
-    tagline: "Autonomous enterprise knowledge, docs & workflow copilot",
+    id: "setica-studio",
+    name: "Setica Studio",
+    category: "AI & Tech",
+    sublabel: "Multimodal Workspace",
+    status: "Live",
     description:
-      "Unifies company wikis, tickets, spreadsheets, and codebases with grounded citations, role-based access control, and automated multi-app actions.",
-    features: [
-      "Zero-training guarantee on enterprise tenant data",
-      "120+ native connectors (Slack, Jira, GitHub, Drive, Postgres)",
-      "Custom agent workflows with human-in-the-loop approvals",
-    ],
-    ctaLabel: "Request Enterprise Demo",
+      "Unified consumer and creator workspace for text reasoning, image synthesis, video generation, real-time voice, and live vision.",
+    href: "/models",
+    ctaLabel: "Explore Models",
   },
   {
-    id: "setica-ops",
-    name: "Setica Ops Cloud",
-    kind: "SaaS App",
-    status: "Public Beta",
-    tagline: "AI-native observability, incident triage & FinOps automation",
+    id: "setica-api",
+    name: "Setica Unified API",
+    category: "AI & Tech",
+    sublabel: "Developer Platform",
+    status: "Live",
     description:
-      "Continuously correlates logs, traces, deploys, and cloud spend—identifying root causes in seconds and drafting verified remediation PRs.",
-    features: [
-      "Automated root-cause RCA across Kubernetes & serverless",
-      "Real-time GPU & cloud cost anomaly detection",
-      "SOC2-compliant audit trail for every agent action",
-    ],
-    ctaLabel: "Explore Setica Ops",
+      "Single REST endpoint and TypeScript/Python SDK powering Text, Image, Video, Voice, and Vision models at production scale.",
+    href: "/platform",
+    ctaLabel: "Open API Docs",
   },
   {
-    id: "setica-forge",
-    name: "Setica Forge",
-    kind: "SaaS App",
-    status: "Available",
-    tagline: "Enterprise fine-tuning, evals & model governance suite",
+    id: "octopus",
+    name: "Octopus",
+    category: "AI & Tech",
+    sublabel: "Domain AI Platform",
+    status: "Demo Ready",
     description:
-      "Train domain-adapted models on private datasets with automated red-teaming, hallucination scoring, and one-click deployment to dedicated GPU pods.",
-    features: [
-      "LoRA, full-weight RLHF, and distillation pipelines",
-      "Automated benchmark & regression evaluation suites",
-      "Dedicated VPC & on-premise deployment options",
-    ],
-    ctaLabel: "Open Forge Studio",
+      "Domain-specialized AI assistant using multi-turn language and vision models tailored for structured enterprise workflows.",
+    href: "https://octopus.ramanv.com",
+    external: true,
+    ctaLabel: "Open Demo",
   },
   {
-    id: "setica-assistant",
-    name: "Setica Assistant",
-    kind: "Consumer App",
-    status: "Available",
-    tagline: "Your everyday multimodal AI companion on Web, iOS & Android",
+    id: "synaptika",
+    name: "Synaptika",
+    category: "AI & Tech",
+    sublabel: "AI Development",
+    status: "Demo Ready",
     description:
-      "Ask anything, reason through complex problems, analyze documents and images, and collaborate in real-time voice—powered by Nexus 2.",
-    features: [
-      "Instant voice mode with live camera & screen awareness",
-      "Deep Research mode with verified web citations",
-      "Personal memory controls you can inspect or clear anytime",
-    ],
-    ctaLabel: "Launch Assistant",
+      "AI coding editor where full web applications and APIs are architected, generated, and verified in minutes.",
+    href: "/platform",
+    ctaLabel: "Learn More",
   },
   {
-    id: "setica-canvas",
-    name: "Setica Canvas",
-    kind: "Consumer App",
-    status: "Public Beta",
-    tagline: "Interactive creation studio for writing, code & visual prototypes",
+    id: "traffic-ai",
+    name: "Traffic AI",
+    category: "AI & Tech",
+    sublabel: "Computer Vision AI",
+    status: "Demo Ready",
     description:
-      "A side-by-side workspace where ideas turn into living documents, interactive web apps, diagrams, and clean code in real time.",
-    features: [
-      "Live preview for React, HTML, charts, and technical docs",
-      "Inline precision edits without regenerating the whole file",
-      "One-click shareable links and exports",
-    ],
-    ctaLabel: "Try Canvas",
+      "Real-time vision model traffic intelligence adjusting signal timing dynamically based on live lane density.",
+    href: "/models#setica-omni",
+    ctaLabel: "View Vision Model",
   },
   {
-    id: "setica-search",
-    name: "Setica Search",
-    kind: "Consumer App",
-    status: "Early Access",
-    tagline: "Real-time grounded synthesis instead of ten blue links",
+    id: "pawclaw",
+    name: "Pawclaw",
+    category: "AI & Tech",
+    sublabel: "Autonomous Agent",
+    status: "Demo Ready",
     description:
-      "Delivers structured answers, comparative tables, live data, and primary sources in under a second—built for engineers, researchers, and everyday curiosity.",
-    features: [
-      "Inline verifiable citations for every factual claim",
-      "Code, academic paper, and live market filters",
-      "Ad-free experience built for clarity",
-    ],
-    ctaLabel: "Join Early Access",
+      "Open-source personal device automation agent executing customizable communication and productivity workflows.",
+    href: "/platform",
+    ctaLabel: "View Agent SDK",
+  },
+  {
+    id: "ai-sales-support",
+    name: "AI Sales & Support Agent",
+    category: "AI & Tech",
+    sublabel: "Voice & Chat Agents",
+    status: "Demo Ready",
+    description:
+      "Autonomous voice and text agents for customer support triage, live call preparation, and structured follow-ups.",
+    href: "/company",
+    ctaLabel: "Request Pilot",
+  },
+  {
+    id: "ai-chips",
+    name: "Setica AI Chips",
+    category: "Hardware",
+    sublabel: "Custom Silicon",
+    status: "In Dev",
+    description:
+      "Modular GPU-class AI accelerators, CXL memory expanders, edge vision SoCs, and fault-tolerant interconnect IP.",
+    href: "/compute",
+    ctaLabel: "Inspect Architecture",
   },
 ];
 
@@ -338,34 +448,34 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     topic: "Reasoning",
     title: "Setica Nexus 2: Scaling Test-Time Verification Across 2M Context Windows",
     abstract:
-      "Technical report detailing adaptive compute allocation during inference, sparse attention routing, and our evaluation methodology across math, code, and scientific reasoning.",
+      "Technical report detailing adaptive compute allocation during inference, sparse attention routing, and evaluation across math, code, and scientific reasoning.",
     readTime: "18 min read",
   },
   {
-    id: "sc-1000-architecture",
+    id: "unified-multimodal",
     date: "Oct 2026",
-    topic: "Silicon & Systems",
-    title: "Co-Designing SC-1000: Breaking the Memory Bandwidth Wall in Disaggregated Serving",
+    topic: "Multimodal",
+    title: "Unified Tokenization Across Text, Image, Video, Voice, and 60fps Vision",
     abstract:
-      "How native FP4/FP8 systolic arrays and optical chip-to-chip interconnects deliver 3.4x higher tokens-per-watt compared to general-purpose clusters.",
+      "A single causal backbone processing interleaved text, acoustic, visual, and spatiotemporal video tokens with sub-210ms duplex voice latency.",
     readTime: "14 min read",
   },
   {
-    id: "constitutional-oversight",
+    id: "modular-silicon",
+    date: "Oct 2026",
+    topic: "Silicon & Systems",
+    title: "One Common Tile Architecture: Modular AI Accelerators & CXL Memory Pooling",
+    abstract:
+      "Co-designing systolic matrix engines, CXL memory expanders, and fault-tolerant chiplet interconnects for cost-effective on-premise and cloud serving.",
+    readTime: "12 min read",
+  },
+  {
+    id: "deterministic-guardrails",
     date: "Sep 2026",
     topic: "Safety & Alignment",
     title: "Deterministic Guardrails for Long-Horizon Autonomous Agents",
     abstract:
-      "Introducing formal capability sandboxing, mechanistic interpretability probes, and continuous red-teaming for enterprise tool-calling deployments.",
-    readTime: "12 min read",
-  },
-  {
-    id: "omni-streaming",
-    date: "Aug 2026",
-    topic: "Multimodal",
-    title: "Unified Tokenization for Sub-210ms Duplex Audio & 60fps Video Streams",
-    abstract:
-      "A single causal transformer backbone processing interleaved acoustic, visual, and text tokens without separate modality adapters.",
+      "Formal capability sandboxing, tool-call verification, and continuous red-teaming across enterprise and consumer deployments.",
     readTime: "10 min read",
   },
 ];
@@ -381,65 +491,65 @@ export interface NewsPost {
 
 export const NEWS_POSTS: NewsPost[] = [
   {
-    id: "nexus-2-launch",
-    date: "Nov 18, 2026",
+    id: "multimodal-suite-launch",
+    date: "Nov 2026",
     category: "Release",
-    title: "Introducing Setica Nexus 2 and Nexus 2 Flash",
+    title: "Introducing Setica's 5-Modality AI Stack: Text, Image, Video, Voice & Vision",
     excerpt:
-      "Our next-generation frontier models arrive across Setica Assistant, Workspace SaaS, and the Developer API with 2M-token context.",
+      "Our unified model family and REST API are now ready for developers and early-access partners at setica.in.",
     href: "/models",
   },
   {
-    id: "sc-1000-silicon",
-    date: "Oct 29, 2026",
-    category: "Infrastructure",
-    title: "Unveiling Setica SC-1000 Silicon and Pod X64 GPU Clusters",
+    id: "chip-family-milestones",
+    date: "Nov 2026",
+    category: "Hardware",
+    title: "GPU-Class Accelerator & CXL Memory Controller Hit Simulation Milestones",
     excerpt:
-      "Bringing custom 3nm AI accelerators online to power low-latency global inference and next-generation foundation training.",
+      "Advancing our common-platform silicon family spanning multi-tile AI accelerators, edge vision SoCs, and fault-tolerant interconnect IP.",
     href: "/compute",
   },
   {
-    id: "enterprise-saas-suite",
-    date: "Sep 14, 2026",
-    category: "Enterprise",
-    title: "Setica Workspace & Ops Cloud reach general availability",
+    id: "unified-api-v1",
+    date: "Oct 2026",
+    category: "Platform",
+    title: "One Endpoint for Every Modality: Setica Platform v1",
     excerpt:
-      "Helping engineering and operations teams automate workflows with zero-data-retention guarantees and SOC2 compliance.",
-    href: "/products",
+      "Stream reasoning tokens, generate 4K images and HD video, and run sub-210ms voice agents from a single SDK.",
+    href: "/platform",
   },
 ];
 
 export const STACK_LAYERS = [
   {
     step: "01",
-    title: "Custom Silicon & GPUs",
-    subtitle: "SC-1000 Chips · Pod X64 Clusters",
+    title: "5 AI Modalities",
+    subtitle: "Text · Image · Video · Voice · Vision",
     detail:
-      "Purpose-built 3nm tensor accelerators and liquid-cooled GPU fabrics engineered for maximum tokens-per-watt.",
-    href: "/compute",
-  },
-  {
-    step: "02",
-    title: "Frontier AI Models",
-    subtitle: "Nexus 2 · Flash · Code 1 · Omni",
-    detail:
-      "Multimodal foundation models trained natively on our own compute stack with verifiable reasoning and alignment.",
+      "Foundation models engineered for reasoning, visual synthesis, temporal video, real-time voice, and live perception.",
     href: "/models",
   },
   {
-    step: "03",
-    title: "Developer Platform",
-    subtitle: "Unified API · Agents SDK · Forge",
+    step: "02",
+    title: "Developer API",
+    subtitle: "Unified SDK · Agents · Streaming",
     detail:
-      "Production-grade APIs, streaming tool calls, fine-tuning pipelines, and global edge serving.",
+      "One API key and consistent schema for structured outputs, tool calling, and multimodal generation.",
     href: "/platform",
   },
   {
-    step: "04",
-    title: "SaaS & Consumer Apps",
-    subtitle: "Workspace · Ops · Assistant · Canvas",
+    step: "03",
+    title: "AI Products",
+    subtitle: "Studio · Agents · Verticals",
     detail:
-      "End-user and enterprise software bringing frontier intelligence directly into daily work and creativity.",
+      "Focused software turning frontier intelligence into daily workflows for creators, developers, and teams.",
     href: "/products",
+  },
+  {
+    step: "04",
+    title: "Custom Silicon",
+    subtitle: "AI Accelerator · CXL · Edge SoC",
+    detail:
+      "Modular accelerators, memory controllers, and edge vision chips built on one shared verification platform.",
+    href: "/compute",
   },
 ];

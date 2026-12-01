@@ -5,7 +5,7 @@ import { ApiCodeSnippet } from "@/components/ApiCodeSnippet";
 export const metadata: Metadata = {
   title: "Developer Platform",
   description:
-    "Build with the Setica API, Agents SDK, fine-tuning pipelines, and global SC-1000 inference.",
+    "Unified REST endpoint and SDK for Setica Text, Image, Video, Voice, and Vision models.",
 };
 
 const CAPABILITIES = [
@@ -13,43 +13,46 @@ const CAPABILITIES = [
     icon: Zap,
     title: "Low-Latency Streaming",
     description:
-      "First-token latencies under 95ms on Nexus 2 Flash via speculative decoding across 18 global edge PoPs.",
+      "Sub-210ms conversational voice turns and streaming token delivery across every modality.",
   },
   {
     icon: Workflow,
     title: "Agents & Tool Calling",
     description:
-      "Deterministic JSON schema enforcement, parallel tool execution, and persistent sandboxed code interpreters.",
+      "Strict JSON schema enforcement, parallel tool execution, and sandboxed code workflows.",
   },
   {
     icon: TerminalSquare,
     title: "Fine-Tuning & Evals",
     description:
-      "Distill Nexus 2 into custom domain models in Setica Forge with automated regression and hallucination evals.",
+      "Adapt models on private datasets with automated regression and quality evaluations.",
   },
   {
     icon: Shield,
     title: "Enterprise Governance",
     description:
-      "Zero-data-retention defaults, customer-managed encryption keys, RBAC, and private VPC peering.",
+      "Zero-data-retention defaults, customer encryption keys, RBAC, and isolated deployment.",
   },
 ];
 
 export default function PlatformPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-5 space-y-5">
-          <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-5 space-y-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
             Developer Platform
           </p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white">
-            Ship intelligence at production scale
+            One API for every modality
           </h1>
-          <p className="text-base text-slate-300 leading-relaxed">
-            A single unified SDK and REST endpoint (`https://api.setica.in/v1`)
-            connecting your applications to Setica’s reasoning, coding, and
-            multimodal models.
+          <p className="text-base text-slate-400 leading-relaxed">
+            Connect your applications to Setica’s Text, Image, Video, Voice, and
+            Vision models through a single endpoint (
+            <code className="text-slate-200 font-mono text-xs">
+              https://api.setica.in/v1
+            </code>
+            ).
           </p>
         </div>
         <div className="lg:col-span-7">
@@ -57,15 +60,15 @@ export default function PlatformPage() {
         </div>
       </div>
 
-      <div className="mt-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {CAPABILITIES.map((cap) => {
           const Icon = cap.icon;
           return (
             <div key={cap.title} className="compute-surface rounded-2xl p-6">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10">
-                <Icon className="h-5 w-5 text-sky-300" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-400/25 bg-emerald-400/10">
+                <Icon className="h-4 w-4 text-emerald-300" />
               </div>
-              <h2 className="mt-4 text-lg font-semibold text-white">
+              <h2 className="mt-4 text-base font-semibold text-white">
                 {cap.title}
               </h2>
               <p className="mt-2 text-sm text-slate-400 leading-relaxed">
