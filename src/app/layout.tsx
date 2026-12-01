@@ -24,6 +24,11 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  icons: {
+    icon: "/brand/setica-icon.png",
+    shortcut: "/brand/setica-icon.png",
+    apple: "/brand/setica-icon.png",
+  },
   alternates: {
     canonical: SITE_CONFIG.url,
   },
@@ -33,11 +38,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — Frontier AI Models, Silicon & Intelligent Software`,
     description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/brand/setica-x-cover.png",
+        width: 1500,
+        height: 500,
+        alt: "Setica — Build, Innovate, Scale",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Frontier AI Models, Custom Silicon & Apps`,
     description: SITE_CONFIG.description,
+    images: ["/brand/setica-x-cover.png"],
   },
   robots: {
     index: true,

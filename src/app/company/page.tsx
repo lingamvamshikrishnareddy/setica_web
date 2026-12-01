@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, ArrowRight } from "lucide-react";
 import { SITE_CONFIG, STACK_LAYERS } from "@/data/catalog";
@@ -23,6 +24,16 @@ export default function CompanyPage() {
           Setica builds frontier multimodal AI across text, image, video, voice,
           and vision—paired with a unified developer API and modular AI chips.
         </p>
+      </div>
+
+      <div className="mt-10 overflow-hidden rounded-2xl border hairline-divider bg-[#020617]">
+        <Image
+          src="/brand/setica-cover.png"
+          alt="Setica — Build, Innovate, Scale"
+          width={1768}
+          height={525}
+          className="w-full h-auto object-cover"
+        />
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">

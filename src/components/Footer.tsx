@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/data/catalog";
 
 const FOOTER_COLUMNS = [
@@ -51,9 +51,13 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2.5 text-white font-semibold"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400/20 to-sky-500/20 border border-white/15">
-                <Sparkles className="h-4 w-4 text-emerald-300" />
-              </span>
+              <Image
+                src="/brand/setica-icon.png"
+                alt={`${SITE_CONFIG.name} logo`}
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-lg object-cover border border-white/10"
+              />
               <span className="text-lg">{SITE_CONFIG.name}</span>
             </Link>
             <p className="text-sm text-slate-400 max-w-xs leading-relaxed">

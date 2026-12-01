@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/catalog";
 
 export function Navbar() {
@@ -18,9 +19,14 @@ export function Navbar() {
           className="flex items-center gap-2.5 text-white font-semibold tracking-tight group"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400/20 to-sky-500/20 border border-white/15 group-hover:border-emerald-400/50 transition-colors">
-            <Sparkles className="h-4 w-4 text-emerald-300" />
-          </span>
+          <Image
+            src="/brand/setica-icon.png"
+            alt={`${SITE_CONFIG.name} logo`}
+            width={32}
+            height={32}
+            priority
+            className="h-8 w-8 rounded-lg object-cover border border-white/10 group-hover:border-sky-400/50 transition-colors"
+          />
           <span className="text-lg tracking-tight">{SITE_CONFIG.name}</span>
         </Link>
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Cpu, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import {
@@ -85,6 +86,20 @@ export default function HomePage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Brand Web Cover */}
+      <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-2xl border hairline-divider bg-[#020617]">
+          <Image
+            src="/brand/setica-cover.png"
+            alt="Setica — Build, Innovate, Scale"
+            width={1768}
+            height={525}
+            priority
+            className="w-full h-auto object-cover"
+          />
         </div>
       </section>
 
