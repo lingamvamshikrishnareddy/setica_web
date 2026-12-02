@@ -1,33 +1,38 @@
 /**
  * Centralized Setica Catalog & Brand Configuration (AI-First Launch Core)
  * -----------------------------------------------------------------------
- * Controls site metadata, navigation, the 5 core AI modalities (Text, Image,
- * Video, Voice, Vision), silicon architecture, and AI-first launch products.
+ * Controls site metadata, navigation, Setica's model suite
+ * (Titanium 3B, Chitra, Drishya, Awaaz, Svar), silicon, and AI products.
  */
 
 export const SITE_CONFIG = {
   name: "Setica",
   legalName: "Setica Technologies",
+  founder: "Lingam Vamshi Krishna Reddy",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.setica.in").replace(/\/$/, ""),
   email: "hello@setica.in",
   tagline:
     "Frontier multimodal intelligence across text, image, video, voice, and vision—backed by custom AI silicon.",
   description:
-    "Setica builds frontier AI models across text, image, video, voice, and vision, unified developer APIs, and purpose-built AI accelerators.",
+    "Setica builds multimodal AI models—Titanium 3B (text), Chitra (image), Drishya (video), Awaaz (TTS), and Svar (STT)—unified developer APIs, and custom AI chips.",
   keywords: [
     "Setica",
     "Setica AI",
     "Setica Technologies",
-    "Setica Nexus 2",
-    "Setica Imagen",
-    "Setica Motion",
-    "Setica Voice",
-    "Setica Vision",
+    "Titanium 3B",
+    "Setica Titanium 3B",
+    "Setica Awaaz",
+    "Setica Svar",
+    "Setica Chitra",
+    "Setica Drishya",
     "Setica API",
     "multimodal AI",
     "custom AI chips",
   ],
-  sameAs: ["https://github.com/lingamvamshikrishnareddy/setica_web"],
+  sameAs: [
+    "https://github.com/lingamvamshikrishnareddy/setica_web",
+    "https://ramanv.com",
+  ],
 } as const;
 
 export interface NavItem {
@@ -40,7 +45,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Models",
     href: "/models",
-    description: "Text, image, video, voice, and vision foundation models.",
+    description: "Titanium 3B, Chitra, Drishya, Awaaz, and Svar models.",
   },
   {
     label: "Platform",
@@ -60,12 +65,12 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: "Research",
     href: "/research",
-    description: "Technical reports, multimodal benchmarks, and alignment.",
+    description: "Technical reports, multimodal architecture, and alignment.",
   },
   {
-    label: "Company",
-    href: "/company",
-    description: "Mission, roadmap, newsroom, and enterprise partnerships.",
+    label: "About",
+    href: "/about",
+    description: "Our story, mission, core values, and leadership.",
   },
 ];
 
@@ -75,6 +80,7 @@ export interface AIModality {
   id: string;
   kind: ModalityKind;
   modelName: string;
+  targetId: string;
   headline: string;
   description: string;
   metric: string;
@@ -85,51 +91,56 @@ export const AI_MODALITIES: AIModality[] = [
   {
     id: "text",
     kind: "Text",
-    modelName: "Setica Nexus 2",
-    headline: "Long-horizon reasoning & code",
+    modelName: "Titanium 3B",
+    targetId: "titanium-3b",
+    headline: "Compact reasoning, code & agents",
     description:
-      "2M-context foundation reasoning, autonomous repository engineering, and verifiable tool calling.",
-    metric: "2M context",
+      "Fast 3-billion-parameter language model engineered for reasoning, tool calling, and edge or cloud deployment.",
+    metric: "3B Params",
     accent: "text-emerald-400",
   },
   {
     id: "image",
     kind: "Image",
-    modelName: "Setica Imagen",
+    modelName: "Chitra",
+    targetId: "chitra",
     headline: "Photorealistic synthesis & editing",
     description:
-      "High-fidelity image generation, crisp typography rendering, and deterministic product restyling.",
-    metric: "4K native",
+      "High-fidelity visual generation, crisp typography rendering, and deterministic brand & product restyling.",
+    metric: "Image Gen",
     accent: "text-sky-400",
   },
   {
     id: "video",
     kind: "Video",
-    modelName: "Setica Motion",
+    modelName: "Drishya",
+    targetId: "drishya",
     headline: "Temporally coherent video",
     description:
-      "Consistent physics, camera control, and multi-shot narrative synthesis directly from prompts or frames.",
-    metric: "1080p · 60fps",
+      "Consistent motion, camera trajectory control, and multi-shot video synthesis from prompts or keyframes.",
+    metric: "Video Gen",
     accent: "text-cyan-400",
   },
   {
     id: "voice",
     kind: "Voice",
-    modelName: "Setica Voice",
-    headline: "Duplex speech-to-speech",
+    modelName: "Awaaz & Svar",
+    targetId: "awaaz-svar",
+    headline: "Real-time TTS & streaming STT",
     description:
-      "Natural prosody, instant interruption handling, and multilingual real-time voice agents.",
-    metric: "< 210ms turn",
+      "Awaaz for expressive multilingual Text-to-Speech paired with Svar for low-latency Speech-to-Text transcription.",
+    metric: "TTS · STT",
     accent: "text-amber-400",
   },
   {
     id: "vision",
     kind: "Vision",
-    modelName: "Setica Omni Vision",
-    headline: "Live video & spatial perception",
+    modelName: "Drishya Vision",
+    targetId: "drishya-vision",
+    headline: "Visual & spatial perception",
     description:
-      "Real-time screen, document, and camera stream comprehension for autonomous UI and edge agents.",
-    metric: "60fps stream",
+      "Document OCR, UI screen understanding, and real-time camera stream analysis for autonomous agents.",
+    metric: "Perception",
     accent: "text-indigo-400",
   },
 ];
@@ -145,96 +156,118 @@ export interface AIModel {
   modalities: string[];
   accent: string;
   highlights: string[];
-  benchmarks: { label: string; score: string }[];
+  specs: { label: string; value: string }[];
 }
 
 export const AI_MODELS: AIModel[] = [
   {
-    id: "nexus-2",
-    name: "Setica Nexus 2",
+    id: "titanium-3b",
+    name: "Setica Titanium 3B",
     badge: "Text & Reasoning",
-    tagline: "Frontier multimodal reasoning, coding & long-horizon agency",
+    tagline: "Efficient 3B foundation model for reasoning, code, and tool execution",
     summary:
-      "Our flagship foundation model built for complex multi-step reasoning, scientific synthesis, and reliable enterprise tool execution.",
-    contextWindow: "2M tokens",
-    latency: "First token < 380ms",
-    modalities: ["Text", "Code", "Vision", "Tool Use"],
+      "Purpose-built 3-billion-parameter language model optimized for low-latency enterprise workflows, structured JSON output, and on-premise or edge serving.",
+    contextWindow: "3B Parameters",
+    latency: "Cloud & Edge Ready",
+    modalities: ["Text", "Code", "Structured JSON", "Tool Calling"],
     accent: "from-emerald-400 to-sky-400",
     highlights: [
-      "Adaptive test-time compute for verifiable deep reasoning",
-      "Native 2M-token cross-modal memory with structured JSON outputs",
-      "Built-in autonomous coding and repository-scale planning",
+      "Compact 3B footprint built for high-throughput production serving",
+      "Deterministic structured outputs and multi-step agent tool calling",
+      "Optimized for quantization across GPUs and Setica edge silicon",
     ],
-    benchmarks: [
-      { label: "Frontier Reasoning (GPQA)", score: "84.6%" },
-      { label: "Agentic Coding (SWE-bench)", score: "72.4%" },
-      { label: "Multimodal QA (MMMU)", score: "81.9%" },
+    specs: [
+      { label: "Architecture", value: "3B Dense" },
+      { label: "Primary Role", value: "Text & Code" },
+      { label: "Deployment", value: "Cloud / On-Prem" },
     ],
   },
   {
-    id: "setica-imagen",
-    name: "Setica Imagen",
+    id: "chitra",
+    name: "Setica Chitra",
     badge: "Image",
-    tagline: "Studio-grade image generation, layout & precision inpainting",
+    tagline: "Studio-grade image generation, layout, and precision editing",
     summary:
-      "Purpose-trained visual diffusion-transformer delivering accurate typography, consistent brand subjects, and rapid iterative editing.",
-    contextWindow: "4K resolution",
-    latency: "Render < 1.8s",
-    modalities: ["Text-to-Image", "Inpainting", "Style Lock"],
+      "Setica's visual generation model built for sharp product renders, natural lighting, accurate typography, and controllable brand imagery.",
+    contextWindow: "Text-to-Image",
+    latency: "Inpainting & Edit",
+    modalities: ["Text-to-Image", "Inpainting", "Style Control"],
     accent: "from-sky-400 to-cyan-300",
     highlights: [
-      "Photorealistic lighting, product staging, and exact text rendering",
-      "Multi-reference character and brand asset consistency",
-      "Mask-free conversational region editing via API",
+      "Photorealistic staging, poster design, and clean text rendering",
+      "Consistent subject identity across iterative variations",
+      "Direct REST API integration for creative and e-commerce pipelines",
     ],
-    benchmarks: [
-      { label: "Prompt Alignment", score: "94.2%" },
-      { label: "Typography Accuracy", score: "96.1%" },
-      { label: "Generation Speed", score: "1.8s / frame" },
+    specs: [
+      { label: "Modality", value: "Image Gen" },
+      { label: "Editing", value: "Mask & Prompt" },
+      { label: "Output", value: "High-Res PNG" },
     ],
   },
   {
-    id: "setica-motion",
-    name: "Setica Motion",
+    id: "drishya",
+    name: "Setica Drishya",
     badge: "Video",
-    tagline: "Spatiotemporal video generation with camera & motion control",
+    tagline: "Spatiotemporal video generation with scene & motion control",
     summary:
-      "Generates coherent, high-frame-rate video clips from text, reference frames, or storyboards for creative teams and automated pipelines.",
-    contextWindow: "Up to 60s clips",
-    latency: "1080p · 60fps",
-    modalities: ["Text-to-Video", "Image-to-Video", "Camera Path"],
+      "Generates coherent, smooth video sequences from text prompts or reference keyframes—built for creators, marketing teams, and interactive media.",
+    contextWindow: "Text & Image-to-Video",
+    latency: "Temporal Consistency",
+    modalities: ["Text-to-Video", "Image-to-Video", "Camera Control"],
     accent: "from-cyan-400 to-indigo-400",
     highlights: [
-      "Consistent subject identity and lighting across scene cuts",
-      "Explicit camera pan, zoom, and motion trajectory controls",
-      "Native audio-visual synchronization hooks with Setica Voice",
+      "Consistent subject identity and physics across motion sequences",
+      "Camera pan, zoom, and composition control from keyframes",
+      "Pairs natively with Awaaz voiceovers for end-to-end video production",
     ],
-    benchmarks: [
-      { label: "Temporal Consistency", score: "91.8%" },
-      { label: "Output Fidelity", score: "1080p / 60fps" },
-      { label: "Shot Transitions", score: "Multi-cut" },
+    specs: [
+      { label: "Modality", value: "Video Gen" },
+      { label: "Conditioning", value: "Text / Frame" },
+      { label: "Audio Sync", value: "Awaaz Ready" },
     ],
   },
   {
-    id: "setica-omni",
-    name: "Setica Omni (Voice & Vision)",
-    badge: "Voice & Vision",
-    tagline: "Sub-210ms duplex voice & real-time 60fps stream perception",
+    id: "awaaz-svar",
+    name: "Setica Awaaz & Svar",
+    badge: "Voice (TTS & STT)",
+    tagline: "Awaaz for natural speech synthesis · Svar for streaming recognition",
     summary:
-      "Unified sensory transformer for natural speech-to-speech conversations, live camera understanding, OCR, and screen-aware automation.",
-    contextWindow: "256K tokens",
-    latency: "Audio turn < 210ms",
-    modalities: ["Voice", "Vision", "Live Video", "OCR"],
+      "Complete voice stack uniting Awaaz (expressive multilingual Text-to-Speech) and Svar (low-latency Speech-to-Text) for live conversational agents.",
+    contextWindow: "Awaaz (TTS) · Svar (STT)",
+    latency: "Real-Time Streaming",
+    modalities: ["TTS (Awaaz)", "STT (Svar)", "Multilingual", "Duplex Voice"],
     accent: "from-amber-400 to-emerald-400",
     highlights: [
-      "Full-duplex conversational audio with natural emotion and interruption",
-      "60fps frame stream comprehension with spatial grounding",
-      "High-accuracy document, UI, and real-world scene parsing",
+      "Awaaz delivers natural cadence and expressive multilingual voice output",
+      "Svar transcribes live microphone and telephony audio streams accurately",
+      "Designed to pair with Titanium 3B for responsive voice assistants",
     ],
-    benchmarks: [
-      { label: "Duplex Voice Latency", score: "210ms" },
-      { label: "Video Temporal QA", score: "83.8%" },
-      { label: "Document OCR Precision", score: "98.4%" },
+    specs: [
+      { label: "TTS Model", value: "Awaaz" },
+      { label: "STT Model", value: "Svar" },
+      { label: "Pipeline", value: "Streaming Audio" },
+    ],
+  },
+  {
+    id: "drishya-vision",
+    name: "Setica Vision",
+    badge: "Vision",
+    tagline: "Real-time image, document, and camera stream understanding",
+    summary:
+      "Multimodal perception model powering document extraction, UI screen comprehension, and real-time visual monitoring across edge and cloud apps.",
+    contextWindow: "Image & Stream QA",
+    latency: "Edge & Cloud",
+    modalities: ["Vision QA", "Document OCR", "Live Streams"],
+    accent: "from-indigo-400 to-sky-400",
+    highlights: [
+      "Extracts structured data from documents, invoices, and screens",
+      "Real-time visual scene understanding for traffic and industrial cameras",
+      "Runs alongside Setica Edge / Vision SoC architectures",
+    ],
+    specs: [
+      { label: "Modality", value: "Vision QA" },
+      { label: "Extraction", value: "OCR + JSON" },
+      { label: "Target", value: "Cloud & Edge" },
     ],
   },
 ];
@@ -351,8 +384,8 @@ export interface ProductItem {
 
 /**
  * AI-First Launch Catalog (committed on `main`)
- * Focuses exclusively on Setica's core AI modalities, developer platform,
- * AI agents, and AI silicon while capturing initial market traction.
+ * Focuses exclusively on Setica's core AI modalities (Titanium 3B, Chitra,
+ * Drishya, Awaaz, Svar), developer platform, agents, and AI silicon.
  */
 export const PRODUCTS: ProductItem[] = [
   {
@@ -362,7 +395,7 @@ export const PRODUCTS: ProductItem[] = [
     sublabel: "Multimodal Workspace",
     status: "Live",
     description:
-      "Unified consumer and creator workspace for text reasoning, image synthesis, video generation, real-time voice, and live vision.",
+      "Unified AI workspace bringing together Titanium 3B text, Chitra image, Drishya video, Awaaz TTS, and Svar STT.",
     href: "/models",
     ctaLabel: "Explore Models",
   },
@@ -373,7 +406,7 @@ export const PRODUCTS: ProductItem[] = [
     sublabel: "Developer Platform",
     status: "Live",
     description:
-      "Single REST endpoint and TypeScript/Python SDK powering Text, Image, Video, Voice, and Vision models at production scale.",
+      "Single REST endpoint and TypeScript/Python SDK powering Titanium 3B, Chitra, Drishya, Awaaz, and Svar.",
     href: "/platform",
     ctaLabel: "Open API Docs",
   },
@@ -408,7 +441,7 @@ export const PRODUCTS: ProductItem[] = [
     status: "Demo Ready",
     description:
       "Real-time vision model traffic intelligence adjusting signal timing dynamically based on live lane density.",
-    href: "/models#setica-omni",
+    href: "/models#drishya-vision",
     ctaLabel: "View Vision Model",
   },
   {
@@ -426,11 +459,11 @@ export const PRODUCTS: ProductItem[] = [
     id: "ai-sales-support",
     name: "AI Sales & Support Agent",
     category: "AI & Tech",
-    sublabel: "Voice & Chat Agents",
+    sublabel: "Awaaz & Svar Voice Agents",
     status: "Demo Ready",
     description:
-      "Autonomous voice and text agents for customer support triage, live call preparation, and structured follow-ups.",
-    href: "/company",
+      "Autonomous voice and chat agents powered by Titanium 3B, Awaaz TTS, and Svar STT for live support and call prep.",
+    href: "/about",
     ctaLabel: "Request Pilot",
   },
   {
@@ -457,22 +490,22 @@ export interface ResearchPaper {
 
 export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
-    id: "nexus-2-report",
+    id: "titanium-3b-report",
     date: "Nov 2026",
     topic: "Reasoning",
-    title: "Setica Nexus 2: Scaling Test-Time Verification Across 2M Context Windows",
+    title: "Setica Titanium 3B: High-Density Reasoning & Tool Execution in 3B Parameters",
     abstract:
-      "Technical report detailing adaptive compute allocation during inference, sparse attention routing, and evaluation across math, code, and scientific reasoning.",
-    readTime: "18 min read",
+      "Architecture notes on training and distilling a compact 3-billion-parameter language model for low-latency enterprise and edge deployments.",
+    readTime: "14 min read",
   },
   {
-    id: "unified-multimodal",
-    date: "Oct 2026",
+    id: "chitra-drishya-awaaz",
+    date: "Nov 2026",
     topic: "Multimodal",
-    title: "Unified Tokenization Across Text, Image, Video, Voice, and 60fps Vision",
+    title: "Chitra, Drishya, Awaaz & Svar: Unified Media & Speech Pipeline Design",
     abstract:
-      "A single causal backbone processing interleaved text, acoustic, visual, and spatiotemporal video tokens with sub-210ms duplex voice latency.",
-    readTime: "14 min read",
+      "Coordinating image synthesis (Chitra), spatiotemporal video (Drishya), expressive TTS (Awaaz), and streaming STT (Svar) under one API.",
+    readTime: "12 min read",
   },
   {
     id: "modular-silicon",
@@ -506,11 +539,11 @@ export interface NewsPost {
 export const NEWS_POSTS: NewsPost[] = [
   {
     id: "multimodal-suite-launch",
-    date: "Nov 2026",
+    date: "Dec 2026",
     category: "Release",
-    title: "Introducing Setica's 5-Modality AI Stack: Text, Image, Video, Voice & Vision",
+    title: "Introducing Titanium 3B, Chitra, Drishya, Awaaz & Svar",
     excerpt:
-      "Our unified model family and REST API are now ready for developers and early-access partners at setica.in.",
+      "Setica's dedicated models for text, image, video, TTS, STT, and vision are unified under one developer platform at setica.in.",
     href: "/models",
   },
   {
@@ -528,7 +561,7 @@ export const NEWS_POSTS: NewsPost[] = [
     category: "Platform",
     title: "One Endpoint for Every Modality: Setica Platform v1",
     excerpt:
-      "Stream reasoning tokens, generate 4K images and HD video, and run sub-210ms voice agents from a single SDK.",
+      "Stream Titanium 3B responses, generate Chitra images and Drishya video, and run Awaaz/Svar voice pipelines from a single SDK.",
     href: "/platform",
   },
 ];
@@ -537,9 +570,9 @@ export const STACK_LAYERS = [
   {
     step: "01",
     title: "5 AI Modalities",
-    subtitle: "Text · Image · Video · Voice · Vision",
+    subtitle: "Titanium 3B · Chitra · Drishya · Awaaz · Svar",
     detail:
-      "Foundation models engineered for reasoning, visual synthesis, temporal video, real-time voice, and live perception.",
+      "Purpose-built models for text reasoning, image synthesis, video generation, TTS/STT voice, and visual perception.",
     href: "/models",
   },
   {

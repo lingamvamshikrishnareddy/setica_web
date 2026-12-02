@@ -16,7 +16,7 @@ const CAPABILITIES = [
     icon: Zap,
     title: "Low-Latency Streaming",
     description:
-      "Sub-210ms conversational voice turns and streaming token delivery across every modality.",
+      "Real-time streaming delivery across Titanium 3B text, Awaaz TTS, Svar STT, and vision pipelines.",
   },
   {
     icon: Workflow,

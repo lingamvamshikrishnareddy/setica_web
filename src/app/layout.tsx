@@ -105,6 +105,11 @@ const STRUCTURED_DATA = [
     image: `${SITE_CONFIG.url}/brand/setica-x-cover.png`,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
+    founder: {
+      "@type": "Person",
+      name: SITE_CONFIG.founder,
+      jobTitle: "Founder",
+    },
     sameAs: [...SITE_CONFIG.sameAs],
     knowsAbout: [
       "Artificial Intelligence",

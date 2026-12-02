@@ -11,11 +11,10 @@ const client = new Setica({
   baseUrl: "https://api.setica.in/v1",
 });
 
-// Text, Image, Video, Voice & Vision through one client
+// Titanium 3B (text), Chitra (image), Drishya (video), Awaaz (TTS), Svar (STT)
 const res = await client.responses.create({
-  model: "setica-nexus-2",
-  modalities: ["text", "vision"],
-  input: "Summarize system telemetry and generate an architectural diagram.",
+  model: "titanium-3b",
+  input: "Summarize system telemetry and draft an executive brief.",
 });
 
 console.log(res.output_text);`,
@@ -27,10 +26,10 @@ client = Setica(
     base_url="https://api.setica.in/v1",
 )
 
+# Models: titanium-3b, chitra, drishya, awaaz (tts), svar (stt)
 res = client.responses.create(
-    model="setica-nexus-2",
-    modalities=["text", "vision"],
-    input="Summarize system telemetry and generate an architectural diagram.",
+    model="titanium-3b",
+    input="Summarize system telemetry and draft an executive brief.",
 )
 
 print(res.output_text)`,
@@ -38,9 +37,8 @@ print(res.output_text)`,
   -H "Authorization: Bearer $SETICA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "setica-nexus-2",
-    "modalities": ["text", "vision"],
-    "input": "Summarize system telemetry and generate an architectural diagram."
+    "model": "titanium-3b",
+    "input": "Summarize system telemetry and draft an executive brief."
   }'`,
 };
 

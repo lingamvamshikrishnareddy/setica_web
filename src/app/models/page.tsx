@@ -5,11 +5,17 @@ import { AI_MODELS } from "@/data/catalog";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "AI Models (Text, Image, Video, Voice, Vision)",
+  title: "AI Models (Titanium 3B, Chitra, Drishya, Awaaz, Svar)",
   description:
-    "Explore Setica's foundation models: Setica Nexus 2 for text & reasoning, Setica Imagen for 4K images, Setica Motion for video, and Setica Omni for voice & vision.",
+    "Explore Setica's foundation models: Titanium 3B for text & reasoning, Chitra for images, Drishya for video, Awaaz for TTS, Svar for STT, and Setica Vision.",
   path: "/models",
-  keywords: ["Setica models", "AI text model", "AI video model", "AI voice model"],
+  keywords: [
+    "Titanium 3B",
+    "Setica Chitra",
+    "Setica Drishya",
+    "Setica Awaaz",
+    "Setica Svar",
+  ],
 });
 
 export default function ModelsPage() {
@@ -80,13 +86,13 @@ export default function ModelsPage() {
 
             <div className="mt-6 rounded-xl border hairline-divider bg-black/35 p-4">
               <div className="grid grid-cols-3 gap-3 text-center">
-                {model.benchmarks.map((b) => (
-                  <div key={b.label}>
+                {model.specs.map((spec) => (
+                  <div key={spec.label}>
                     <div className="font-mono text-sm font-semibold text-emerald-300">
-                      {b.score}
+                      {spec.value}
                     </div>
                     <div className="mt-0.5 text-[11px] text-slate-500">
-                      {b.label}
+                      {spec.label}
                     </div>
                   </div>
                 ))}

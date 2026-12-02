@@ -33,7 +33,7 @@ export default function HomePage() {
       <section className="relative mx-auto max-w-5xl px-4 pt-20 pb-16 text-center sm:px-6 sm:pt-28 lg:px-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
           <Sparkles className="h-3.5 w-3.5" />
-          <span>Text · Image · Video · Voice · Vision</span>
+          <span>Titanium 3B · Chitra · Drishya · Awaaz · Svar</span>
         </div>
 
         <h1 className="mt-7 text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-[4rem] lg:leading-[1.08]">
@@ -75,7 +75,7 @@ export default function HomePage() {
           {AI_MODALITIES.map((mod) => (
             <Link
               key={mod.id}
-              href={`/models#${mod.id === "text" ? "nexus-2" : mod.id === "image" ? "setica-imagen" : mod.id === "video" ? "setica-motion" : "setica-omni"}`}
+              href={`/models#${mod.targetId}`}
               className="compute-surface compute-surface-hover rounded-2xl p-5 flex flex-col justify-between"
             >
               <div>
@@ -104,7 +104,7 @@ export default function HomePage() {
         <div className="overflow-hidden rounded-2xl border hairline-divider bg-[#020617]">
           <Image
             src="/brand/setica-cover.png"
-            alt="Setica — Build, Innovate, Scale"
+            alt="Setica AI — Titanium 3B, Chitra, Drishya, Awaaz and Svar"
             width={1768}
             height={525}
             priority
@@ -187,7 +187,7 @@ export default function HomePage() {
             <ul className="space-y-2 text-sm text-slate-300 pt-1">
               <li className="flex items-center gap-2.5">
                 <Zap className="h-4 w-4 text-emerald-400 shrink-0" />
-                Sub-210ms voice &amp; streaming responses
+                Real-time Titanium 3B, Awaaz &amp; Svar streaming
               </li>
               <li className="flex items-center gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-sky-400 shrink-0" />

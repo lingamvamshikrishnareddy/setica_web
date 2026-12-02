@@ -4,12 +4,12 @@ import { SITE_CONFIG } from "@/data/catalog";
 
 const FOOTER_COLUMNS = [
   {
-    heading: "AI Modalities",
+    heading: "AI Models",
     links: [
-      { label: "Text & Reasoning", href: "/models#nexus-2" },
-      { label: "Image Generation", href: "/models#setica-imagen" },
-      { label: "Video Synthesis", href: "/models#setica-motion" },
-      { label: "Voice & Vision", href: "/models#setica-omni" },
+      { label: "Titanium 3B (Text)", href: "/models#titanium-3b" },
+      { label: "Chitra (Image)", href: "/models#chitra" },
+      { label: "Drishya (Video)", href: "/models#drishya" },
+      { label: "Awaaz & Svar (Voice)", href: "/models#awaaz-svar" },
     ],
   },
   {
@@ -25,7 +25,7 @@ const FOOTER_COLUMNS = [
     heading: "Products",
     links: [
       { label: "All Products", href: "/products" },
-      { label: "AI Studio", href: "/products" },
+      { label: "Setica Studio", href: "/products#setica-studio" },
       { label: "Developer SDK", href: "/platform" },
       { label: "Enterprise Pilots", href: "/company" },
     ],
@@ -33,9 +33,9 @@ const FOOTER_COLUMNS = [
   {
     heading: "Company",
     links: [
+      { label: "About Us", href: "/about" },
       { label: "Research & Safety", href: "/research" },
       { label: "Newsroom", href: "/news" },
-      { label: "About Setica", href: "/company" },
       { label: "Privacy & Terms", href: "/privacy" },
     ],
   },
@@ -99,7 +99,7 @@ export function Footer() {
               href={SITE_CONFIG.url}
               className="text-slate-300 hover:text-white underline underline-offset-4"
             >
-              setica.in
+              www.setica.in
             </a>
           </p>
           <div className="flex items-center gap-6">
